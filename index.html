@@ -4,41 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mauli Food Traders | Wholesale Grocery & Free Home Delivery</title>
-
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Inter & Noto Sans Devanagari -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '"Noto Sans Devanagari"', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              red: '#B91C1C',
-              darkRed: '#991B1B',
-              green: '#15803D',
-              darkGreen: '#166534',
-              orange: '#EA580C',
-              amber: '#F59E0B',
-              whatsapp: '#25D366',
-              whatsappDark: '#1EBE57',
-            }
-          }
-        }
-      }
-    }
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* Hide scrollbar for horizontal category pills */
+    body {
+      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      background-color: #f8fafc;
+    }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -46,1103 +20,530 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    /* Smooth tap feel on mobile */
-    button, a {
-      -webkit-tap-highlight-color: transparent;
-    }
-    /* Subtle pulse for floating WhatsApp button */
-    @keyframes waPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.07); }
-    }
-    .wa-pulse {
-      animation: waPulse 2.6s infinite ease-in-out;
-    }
   </style>
 </head>
-<body class="bg-stone-50 text-stone-900 font-sans antialiased pb-28">
+<body class="text-slate-800 pb-24">
 
-  <!-- Top Promotional Strip -->
-  <div class="bg-brand-orange text-white text-xs sm:text-sm font-semibold py-2 px-3 text-center shadow-sm">
-    <span id="promoBannerText">🚚 संपूर्ण लिस्ट पर फ्री होम डिलीवरी | थोक भाव में बेहतरीन किराना सामान</span>
-  </div>
-
-  <!-- Sticky Header -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
-      <div class="flex items-start justify-between gap-2 sm:gap-3">
-        <!-- Store Branding -->
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-brand-green to-emerald-600 text-white flex items-center justify-center shadow-md shrink-0">
-            <span class="text-xl sm:text-2xl font-extrabold" id="logoChar">M</span>
+  <!-- Header -->
+  <header class="bg-red-700 text-white sticky top-0 z-30 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-3">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-white text-red-700 flex items-center justify-center font-bold text-lg shadow shrink-0">
+            M
           </div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-2 flex-wrap">
-              <h1 id="storeName" class="text-lg sm:text-xl font-extrabold text-brand-darkGreen leading-tight truncate">
-                Mauli Food Traders
-              </h1>
-              <span id="deliveryBadge" class="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold bg-orange-100 text-brand-orange px-2 py-0.5 rounded-full">
-                Free Home Delivery on Full List
-              </span>
-            </div>
-            <p id="storeAddress" class="text-[11px] sm:text-xs text-stone-600 truncate mt-0.5">
-              📍 Shakun Heights, Opp. Viva Sarovar Society, Jambhulwadi Road, Pune
-            </p>
+          <div>
+            <h1 id="storeName" class="font-bold text-lg sm:text-xl leading-tight">माऊली फूड ट्रेडर्स</h1>
+            <p id="storeAddress" class="text-xs text-red-100">शकून हाईट्स, विवा सरोवर सोसायटी समोर, जांभूळवाडी रोड</p>
           </div>
         </div>
 
-        <!-- Right Controls: Language Toggle & Cart -->
-        <div class="flex items-center gap-2 shrink-0">
-          <!-- Language Toggle Switch -->
-          <div class="flex items-center bg-stone-100 border border-stone-200 rounded-xl p-0.5" role="group" aria-label="Language Toggle">
-            <button
-              id="langBtnHi"
-              onclick="setLanguage('hi')"
-              class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition"
-            >
-              हिंदी
-            </button>
-            <button
-              id="langBtnEn"
-              onclick="setLanguage('en')"
-              class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition"
-            >
-              EN
-            </button>
-            <button
-              id="langBtnMr"
-              onclick="setLanguage('mr')"
-              class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition"
-            >
-              मराठी
-            </button>
-          </div>
-
-          <!-- Header Cart Button -->
-          <button
-            onclick="openCartModal()"
-            class="relative bg-green-50 hover:bg-green-100 border border-green-200 text-brand-darkGreen px-2.5 sm:px-3 py-2 rounded-xl flex items-center gap-1.5 text-sm font-bold transition"
-            aria-label="Open Cart"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 5h12m-9 3a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/>
-            </svg>
-            <span id="headerCartBadge" class="bg-brand-orange text-white text-[11px] font-bold rounded-full min-w-[20px] h-5 px-1.5 flex items-center justify-center">0</span>
-          </button>
+        <!-- Language Toggle -->
+        <div class="flex items-center bg-red-800/80 rounded-full p-1 text-xs font-semibold shrink-0 border border-red-500/40">
+          <button onclick="setLang('hi')" id="btn-hi" class="px-2.5 py-1 rounded-full transition">हिंदी</button>
+          <button onclick="setLang('en')" id="btn-en" class="px-2.5 py-1 rounded-full transition">EN</button>
+          <button onclick="setLang('mr')" id="btn-mr" class="px-2.5 py-1 rounded-full transition">मराठी</button>
         </div>
-      </div>
-
-      <!-- Search Bar -->
-      <div class="mt-3 relative">
-        <input
-          id="searchInput"
-          type="text"
-          placeholder="Search rice, tur dal, oil, ghee, sugar..."
-          class="w-full bg-stone-100 border border-stone-200 rounded-xl pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green focus:bg-white transition"
-        />
-        <svg class="w-5 h-5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
-        </svg>
       </div>
     </div>
-
-    <!-- Category Filter Tabs -->
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-3">
-      <div id="categoryTabs" class="flex gap-2 overflow-x-auto no-scrollbar">
-        <!-- Populated by JS -->
-      </div>
+    <!-- Free Delivery Strip -->
+    <div class="bg-amber-400 text-slate-900 text-center text-xs sm:text-sm font-bold py-1.5 px-2">
+      <span id="deliveryBanner">🚚 संपूर्ण किराणा यादीवर मोफत होम डिलिव्हरी (होलसेल भावात)!</span>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 space-y-6">
-
-    <!-- Handwritten List WhatsApp Banner -->
-    <section class="bg-gradient-to-r from-green-700 via-emerald-700 to-green-800 text-white rounded-2xl p-4 sm:p-6 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div class="space-y-1">
-        <div class="inline-flex items-center gap-1.5 bg-white/15 text-amber-200 text-xs font-semibold px-2.5 py-1 rounded-full">
-          <span id="bannerTag">📝 Quick & Easy</span>
-        </div>
-        <h2 id="bannerTitle" class="text-base sm:text-lg font-extrabold">
-          Send Handwritten List on WhatsApp
-        </h2>
-        <p id="bannerDesc" class="text-xs sm:text-sm text-green-50">
-          Save time searching! Just click a photo of your grocery list and send it directly to our WhatsApp for free home delivery.
-        </p>
+  <main class="max-w-6xl mx-auto px-4 pt-4">
+    <!-- Hero / Quick List WhatsApp Card -->
+    <section class="bg-gradient-to-r from-green-600 to-emerald-600 rounded-2xl p-4 sm:p-6 text-white shadow-sm mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h2 id="heroTitle" class="font-bold text-lg sm:text-xl mb-1">कागज पर लिखी किराने की लिस्ट है?</h2>
+        <p id="heroSub" class="text-sm text-green-50">सीधा फोटो खींचकर WhatsApp पर भेजें, हम पैक करके घर पहुंचा देंगे।</p>
       </div>
-      <button
-        onclick="sendHandwrittenList()"
-        class="shrink-0 bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-bold text-sm px-5 py-3 rounded-xl shadow-lg flex items-center justify-center gap-2 transition active:scale-95"
-      >
-        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.88 11.88 0 005.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.06 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.9 6.99c0 5.45-4.44 9.88-9.9 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+      <a id="listWhatsappLink" href="#" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center justify-center gap-2 bg-white text-green-700 hover:bg-green-50 font-bold px-5 py-2.5 rounded-xl shadow transition shrink-0 text-sm sm:text-base">
+        <!-- Proper WhatsApp Logo SVG -->
+        <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#25D366" d="M16 2C8.268 2 2 8.268 2 16c0 2.473.646 4.795 1.778 6.81L2 30l7.386-1.744A13.93 13.93 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2Z"/>
+          <path fill="#FFFFFF" d="M23.16 19.63c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
         </svg>
-        <span id="bannerBtnText">Send List on WhatsApp</span>
-      </button>
+        <span id="sendListBtn">लिस्ट WhatsApp करें</span>
+      </a>
     </section>
 
-    <!-- Section Heading -->
-    <div class="flex items-center justify-between">
-      <h2 id="sectionTitle" class="text-base sm:text-lg font-bold text-stone-800">
-        All Wholesale Grocery Items
-      </h2>
-      <span id="productCount" class="text-xs font-semibold text-stone-500"></span>
+    <!-- Search & Categories -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+      <div class="relative flex-1 max-w-md">
+        <input id="searchInput" type="text" oninput="renderProducts()"
+               class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"
+               placeholder="उत्पाद खोजें (उदा. दाल, चावल, तेल)...">
+        <svg class="w-5 h-5 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+        </svg>
+      </div>
+
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Rendered by JS -->
+      </div>
     </div>
 
     <!-- Product Grid -->
-    <section id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-      <!-- Populated by JS -->
-    </section>
-
-    <!-- Empty Search State -->
-    <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-stone-200">
-      <div class="text-4xl mb-2">🔍</div>
-      <h3 id="emptyTitle" class="font-bold text-stone-700">No items found</h3>
-      <p id="emptyDesc" class="text-xs text-stone-500 mt-1">Try another search term or switch back to 'All'.</p>
-      <button onclick="resetFilters()" id="emptyBtn" class="mt-4 bg-brand-green text-white text-xs font-bold px-4 py-2 rounded-lg">
-        Show All Items
-      </button>
+    <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+      <!-- Rendered by JS -->
     </div>
-
   </main>
 
-  <!-- Footer -->
-  <footer class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 mb-6">
-    <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="space-y-1">
-        <h3 id="footerName" class="font-extrabold text-brand-darkGreen text-base">Mauli Food Traders</h3>
-        <p id="footerAddress" class="text-xs text-stone-600">📍 Shakun Heights, Opp. Viva Sarovar Society, Jambhulwadi Road, Pune</p>
-        <p id="footerHours" class="text-xs text-stone-600">🕒 Open Daily: 8:00 AM – 10:00 PM</p>
-      </div>
-      <button
-        onclick="sendGeneralInquiry()"
-        class="bg-brand-whatsapp hover:bg-brand-whatsappDark text-white text-sm font-bold px-5 py-2.5 rounded-xl flex items-center gap-2 shadow transition active:scale-95"
-      >
-        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.88 11.88 0 005.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.06 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.9 6.99c0 5.45-4.44 9.88-9.9 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
-        </svg>
-        <span id="footerBtnText">Chat on WhatsApp</span>
-      </button>
-    </div>
-    <p id="demoNote" class="text-center text-[11px] text-stone-400 mt-3">
-      Note: This is a demo storefront. Prices and WhatsApp number are dummy values for demonstration.
-    </p>
-  </footer>
-
-  <!-- Floating Circular WhatsApp Icon Button (Bottom Right) -->
-  <button
-    id="floatingWaBtn"
-    onclick="sendGeneralInquiry()"
-    class="wa-pulse fixed bottom-20 right-4 sm:bottom-6 sm:right-6 z-40 w-14 h-14 rounded-full bg-brand-whatsapp hover:bg-brand-whatsappDark text-white shadow-xl flex items-center justify-center border-2 border-white transition"
-    title="Order on WhatsApp"
-    aria-label="Chat on WhatsApp"
-  >
-    <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.88 11.88 0 005.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.06 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.9 6.99c0 5.45-4.44 9.88-9.9 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
-    </svg>
-  </button>
-
   <!-- Floating Bottom Cart Bar -->
-  <div
-    id="floatingCartBar"
-    class="hidden fixed bottom-3 left-3 right-3 sm:left-1/2 sm:-translate-x-1/2 sm:max-w-lg z-40"
-  >
-    <button
-      onclick="openCartModal()"
-      class="w-full bg-brand-darkGreen hover:bg-green-900 text-white rounded-2xl px-4 py-3 shadow-2xl flex items-center justify-between transition active:scale-[0.98]"
-    >
-      <div class="text-left">
-        <div class="text-xs text-green-100">
-          <span id="floatCartCount">0</span> <span id="floatItemsLabel">items</span>
-        </div>
-        <div class="text-base font-extrabold">
-          <span id="floatTotalLabel">Total</span> ₹<span id="floatCartTotal">0</span>
-        </div>
-      </div>
-      <div class="flex items-center gap-2 bg-brand-whatsapp px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm">
-        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.88 11.88 0 005.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.06 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.9 6.99c0 5.45-4.44 9.88-9.9 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
-        </svg>
-        <span id="floatOrderBtnText">Order on WhatsApp</span>
-      </div>
+  <div id="floatingCartBar" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-20 sm:w-96 bg-slate-900 text-white rounded-2xl p-3.5 shadow-2xl z-30 hidden items-center justify-between gap-3">
+    <div>
+      <p id="cartSummaryCount" class="text-xs text-slate-300">0 आइटम</p>
+      <p id="cartSummaryTotal" class="font-bold text-base">₹0</p>
+    </div>
+    <button onclick="openCart()" class="bg-green-500 hover:bg-green-600 text-white font-bold px-4 py-2 rounded-xl text-sm flex items-center gap-1.5 transition">
+      <span id="viewCartBtn">ऑर्डर देखें</span>
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+      </svg>
     </button>
   </div>
 
-  <!-- Cart Drawer / Modal (Bottom Sheet on Mobile, Right Slide-over on PC/Desktop) -->
-  <div id="cartModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-end sm:items-stretch sm:justify-end p-0">
-    <div class="bg-white w-full sm:w-[420px] sm:max-w-md sm:h-full max-h-[90vh] sm:max-h-full rounded-t-3xl sm:rounded-none sm:rounded-l-2xl shadow-2xl flex flex-col overflow-hidden">
-      <!-- Modal Header -->
-      <div class="flex items-center justify-between px-5 py-4 border-b border-stone-200">
-        <div>
-          <h3 id="modalTitle" class="text-lg font-extrabold text-stone-800">Your Grocery Cart</h3>
-          <p id="modalSubtitle" class="text-xs text-brand-green font-semibold">🚚 Free Home Delivery Applied</p>
-        </div>
-        <button onclick="closeCartModal()" class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-600 font-bold text-lg" aria-label="Close Cart">
-          ✕
-        </button>
+  <!-- Floating WhatsApp Icon Button -->
+  <a id="floatingWaBtn" href="#" target="_blank" rel="noopener noreferrer" title="WhatsApp"
+     class="fixed bottom-4 right-4 w-14 h-14 bg-[#25D366] hover:bg-[#1ebe5d] text-white rounded-full shadow-2xl flex items-center justify-center z-40 transition transform hover:scale-105">
+    <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#FFFFFF" d="M23.16 19.63c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+    </svg>
+  </a>
+
+  <!-- Cart Drawer / Modal -->
+  <div id="cartOverlay" class="fixed inset-0 bg-black/50 z-50 hidden flex justify-end items-end sm:items-stretch">
+    <div class="bg-white w-full sm:w-[420px] max-h-[90vh] sm:max-h-full rounded-t-2xl sm:rounded-none flex flex-col shadow-2xl">
+      <div class="p-4 border-b flex items-center justify-between">
+        <h3 id="cartTitle" class="font-bold text-lg">आपकी कार्ट</h3>
+        <button onclick="closeCart()" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 font-bold text-lg">✕</button>
       </div>
 
-      <!-- Modal Body -->
-      <div class="overflow-y-auto p-5 space-y-4 flex-1">
-        <div id="cartItemsContainer" class="space-y-3">
-          <!-- Populated by JS -->
-        </div>
-
-        <!-- Customer Details Form -->
-        <div id="customerDetailsBox" class="pt-3 border-t border-stone-200 space-y-3">
-          <h4 id="deliveryFormTitle" class="text-sm font-bold text-stone-800">डिलीवरी विवरण (ऐच्छिक)</h4>
-          <input
-            id="custName"
-            type="text"
-            placeholder="आपका नाम (उदा. राहुल पाटिल)"
-            class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green"
-          />
-          <input
-            id="custPhone"
-            type="tel"
-            placeholder="मोबाइल नंबर (उदा. 9876543210)"
-            class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green"
-          />
-          <textarea
-            id="custAddress"
-            rows="2"
-            placeholder="फ्लैट नं., सोसाइटी का नाम, पता (उदा. विवा सरोवर सोसाइटी)"
-            class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green"
-          ></textarea>
-        </div>
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <!-- Rendered by JS -->
       </div>
 
-      <!-- Modal Footer -->
-      <div id="cartModalFooter" class="p-4 border-t border-stone-200 bg-stone-50 space-y-3">
-        <div class="flex items-center justify-between text-sm">
-          <span id="modalTotalLabel" class="text-stone-600 font-semibold">Total Amount:</span>
-          <span class="text-xl font-extrabold text-stone-900">₹<span id="modalTotal">0</span></span>
+      <div class="p-4 border-t bg-slate-50 space-y-3">
+        <div class="flex justify-between font-bold text-base">
+          <span id="totalLabel">कुल राशि</span>
+          <span id="cartModalTotal">₹0</span>
         </div>
-        <button
-          onclick="placeWhatsAppOrder()"
-          class="w-full bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-extrabold text-base py-3.5 rounded-xl shadow-lg flex items-center justify-center gap-2 transition active:scale-[0.98]"
-        >
-          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.88 11.88 0 005.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.06 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.9 6.99c0 5.45-4.44 9.88-9.9 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+
+        <input id="custName" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" placeholder="आपका नाम">
+        <input id="custPhone" type="tel" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" placeholder="मोबाइल नंबर (वैकल्पिक)">
+        <textarea id="custAddress" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" placeholder="डिलीवरी का पता (फ्लैट/सोसायटी)"></textarea>
+
+        <button onclick="sendOrderToWhatsApp()"
+                class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 shadow transition">
+          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#FFFFFF" d="M23.16 19.63c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
           </svg>
-          <span id="modalOrderBtnText">Order on WhatsApp</span>
+          <span id="orderWaBtn">WhatsApp पर ऑर्डर करें</span>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Application Script -->
+  <!-- Footer -->
+  <footer class="max-w-6xl mx-auto px-4 mt-10 pt-6 border-t border-slate-200 text-center text-xs text-slate-500">
+    <p class="font-semibold text-slate-700">Mauli Food Traders</p>
+    <p>Shakun Heights, Opp. Viva Sarovar Society, Jambhulwadi Road, Pune</p>
+    <p class="mt-1">Demo WhatsApp: +91 98765 43210</p>
+  </footer>
+
   <script>
-    // =========================================================================
-    // CONFIGURATION: Replace with the store's real WhatsApp number (with 91)
-    // =========================================================================
-    const WHATSAPP_NUMBER = '919876543210';
+    // इथे दुकानदारांचा खरा १० अंकी नंबर टाका (91 सहित)
+    const WHATSAPP_NUMBER = "919876543210";
 
-    // Current Language ('hi' default)
     let currentLang = "hi";
+    let currentCategory = "all";
+    const selectedWeights = {}; // productId -> weightKey
+    const cart = {}; // "productId_weight" -> qty
 
-    // UI Translations Dictionary
-    const I18N = {
+    const i18n = {
       hi: {
-        logoChar: "म",
-        promoBanner: "🚚 संपूर्ण लिस्ट पर फ्री होम डिलीवरी | थोक भाव में बेहतरीन किराना सामान",
-        storeName: "मौली फूड ट्रेडर्स",
-        deliveryBadge: "संपूर्ण लिस्ट पर फ्री होम डिलीवरी",
-        storeAddress: "📍 शकुन हाइट्स, विवा सरोवर सोसाइटी के सामने, जांभुलवाड़ी रोड, कात्रज, पुणे",
-        searchPlaceholder: "चावल, तूर दाल, तेल, घी, चीनी खोजें...",
-        bannerTag: "📝 आसान और तेज़",
-        bannerTitle: "कागज़ की लिस्ट WhatsApp पर भेजें",
-        bannerDesc: "सामान खोजने का समय बचाएं! बस अपनी किराना लिस्ट की फोटो खींचें और फ्री होम डिलीवरी के लिए सीधे WhatsApp पर भेजें।",
-        bannerBtn: "लिस्ट WhatsApp पर भेजें",
-        allItemsHeading: "सभी थोक किराना सामान",
-        itemsWord: "आइटम",
-        wholesaleBadge: "थोक भाव",
-        addBtn: "+ जोड़ें",
-        emptyTitle: "कोई सामान नहीं मिला",
-        emptyDesc: "कृपया दूसरा नाम खोजें या 'सभी' चुनें।",
-        emptyBtn: "सभी सामान देखें",
-        footerHours: "🕒 समय: रोज़ सुबह 8:00 से रात 10:00 बजे तक",
-        footerBtn: "WhatsApp पर संपर्क करें",
-        demoNote: "नोट: यह एक डेमो वेबसाइट है। इसमें दिखाए गए दाम और WhatsApp नंबर केवल उदाहरण के लिए हैं।",
-        floatTotalLabel: "कुल",
-        floatOrderBtn: "WhatsApp पर ऑर्डर करें",
-        modalTitle: "आपकी किराना कार्ट",
-        modalSubtitle: "🚚 फ्री होम डिलीवरी लागू",
-        emptyCartTitle: "आपकी कार्ट खाली है",
-        emptyCartDesc: "कृपया सामान जोड़ें या कागज़ की लिस्ट सीधे WhatsApp पर भेजें।",
-        deliveryFormTitle: "डिलीवरी विवरण (ऐच्छिक)",
-        namePlaceholder: "आपका नाम (उदा. राहुल पाटिल)",
-        phonePlaceholder: "मोबाइल नंबर (उदा. 9876543210)",
-        addressPlaceholder: "फ्लैट नं., सोसाइटी का नाम, पता (उदा. विवा सरोवर सोसाइटी)",
-        modalTotalLabel: "कुल राशि:",
-        modalOrderBtn: "WhatsApp पर ऑर्डर करें",
-        waListMsg: "नमस्ते मौली फूड ट्रेडर्स, मैं अपनी कागज़ की किराना लिस्ट फोटो में भेज रहा हूँ।",
-        waInquiryMsg: "नमस्ते मौली फूड ट्रेडर्स, मुझे किराना सामान के भाव / ऑर्डर के बारे में जानकारी चाहिए।"
+        storeName: "माऊली फूड ट्रेडर्स",
+        storeAddress: "शकून हाईट्स, विवा सरोवर सोसायटी के सामने, जांभूळवाडी रोड",
+        deliveryBanner: "🚚 पूरी किराना लिस्ट पर फ्री होम डिलीवरी (होलसेल रेट में)!",
+        heroTitle: "कागज पर लिखी किराने की लिस्ट है?",
+        heroSub: "सीधा फोटो खींचकर WhatsApp पर भेजें, हम पैक करके घर पहुंचा देंगे।",
+        sendListBtn: "लिस्ट WhatsApp करें",
+        searchPlaceholder: "सामान खोजें (जैसे चावल, दाल, तेल)...",
+        viewCart: "ऑर्डर देखें",
+        cartTitle: "आपकी कार्ट",
+        emptyCart: "आपकी कार्ट खाली है।",
+        totalLabel: "कुल राशि",
+        namePlaceholder: "आपका नाम",
+        phonePlaceholder: "मोबाइल नंबर (वैकल्पिक)",
+        addrPlaceholder: "डिलीवरी का पता (फ्लैट/सोसायटी)",
+        orderWaBtn: "WhatsApp पर ऑर्डर करें",
+        add: "जोड़ें",
+        items: "आइटम",
+        waListMsg: "नमस्ते माऊली फूड ट्रेडर्स, मैं आपको अपने किराने की लिस्ट भेज रहा/रही हूँ। कृपया इसे तैयार रखें।",
+        waOrderHeader: "नमस्ते माऊली फूड ट्रेडर्स, मुझे नीचे दिया गया किराना ऑर्डर करना है:",
+        waTotal: "कुल राशि",
+        waName: "नाम",
+        waPhone: "मोबाइल",
+        waAddress: "पता",
+        categories: {
+          all: "सभी",
+          grains: "अनाज",
+          pulses: "दालें व कठोल",
+          oil: "तेल व घी",
+          essentials: "अन्य"
+        }
       },
       en: {
-        logoChar: "M",
-        promoBanner: "🚚 Free Home Delivery on Full List | Quality Groceries at Wholesale Prices",
         storeName: "Mauli Food Traders",
-        deliveryBadge: "Free Home Delivery on Full List",
-        storeAddress: "📍 Shakun Heights, Opp. Viva Sarovar Society, Jambhulwadi Road, Katraj, Pune",
-        searchPlaceholder: "Search rice, tur dal, oil, ghee, sugar...",
-        bannerTag: "📝 Quick & Easy",
-        bannerTitle: "Send Handwritten List on WhatsApp",
-        bannerDesc: "Save time searching! Just click a photo of your grocery list and send it directly to our WhatsApp for free home delivery.",
-        bannerBtn: "Send List on WhatsApp",
-        allItemsHeading: "All Wholesale Grocery Items",
-        itemsWord: "items",
-        wholesaleBadge: "Wholesale",
-        addBtn: "+ Add",
-        emptyTitle: "No items found",
-        emptyDesc: "Try another search term or switch back to 'All'.",
-        emptyBtn: "Show All Items",
-        footerHours: "🕒 Open Daily: 8:00 AM – 10:00 PM",
-        footerBtn: "Chat on WhatsApp",
-        demoNote: "Note: This is a demo storefront. Prices and WhatsApp number are dummy values for demonstration.",
-        floatTotalLabel: "Total",
-        floatOrderBtn: "Order on WhatsApp",
-        modalTitle: "Your Grocery Cart",
-        modalSubtitle: "🚚 Free Home Delivery Applied",
-        emptyCartTitle: "Your cart is empty",
-        emptyCartDesc: "Add grocery items or send your handwritten list directly on WhatsApp.",
-        deliveryFormTitle: "Delivery Details (Optional)",
-        namePlaceholder: "Your Name (e.g. Rahul Patil)",
-        phonePlaceholder: "Mobile Number (e.g. 9876543210)",
-        addressPlaceholder: "Flat No., Society Name, Delivery Address (e.g. Viva Sarovar Society)",
-        modalTotalLabel: "Total Amount:",
-        modalOrderBtn: "Order on WhatsApp",
-        waListMsg: "Hello Mauli Food Traders, I am sending a photo of my handwritten grocery list.",
-        waInquiryMsg: "Hello Mauli Food Traders, I would like to enquire about grocery rates / place an order."
+        storeAddress: "Shakun Heights, Opp. Viva Sarovar Society, Jambhulwadi Road",
+        deliveryBanner: "🚚 Free Home Delivery on Complete Grocery List (Wholesale Rates)!",
+        heroTitle: "Have a handwritten grocery list?",
+        heroSub: "Simply snap a photo and send it on WhatsApp. We'll pack & deliver it home.",
+        sendListBtn: "Send List on WhatsApp",
+        searchPlaceholder: "Search groceries (e.g., Rice, Dal, Oil)...",
+        viewCart: "View Order",
+        cartTitle: "Your Cart",
+        emptyCart: "Your cart is empty.",
+        totalLabel: "Total Amount",
+        namePlaceholder: "Your Name",
+        phonePlaceholder: "Mobile Number (Optional)",
+        addrPlaceholder: "Delivery Address (Flat / Society)",
+        orderWaBtn: "Order on WhatsApp",
+        add: "Add",
+        items: "items",
+        waListMsg: "Hello Mauli Food Traders, I am sending my handwritten grocery list. Please pack it for home delivery.",
+        waOrderHeader: "Hello Mauli Food Traders, I would like to place the following grocery order:",
+        waTotal: "Total Amount",
+        waName: "Name",
+        waPhone: "Phone",
+        waAddress: "Address",
+        categories: {
+          all: "All",
+          grains: "Grains",
+          pulses: "Pulses & Dals",
+          oil: "Oil & Ghee",
+          essentials: "Essentials"
+        }
       },
       mr: {
-        logoChar: "म",
-        promoBanner: "🚚 संपूर्ण यादीवर फ्री होम डिलिव्हरी | होलसेल भावात दर्जेदार किराणा",
         storeName: "माऊली फूड ट्रेडर्स",
-        deliveryBadge: "संपूर्ण यादीवर फ्री होम डिलिव्हरी",
-        storeAddress: "📍 शकून हाईट्स, विवा सरोवर सोसायटी समोर, जांभूळवाडी रोड, कात्रज, पुणे",
-        searchPlaceholder: "तांदूळ, तूर डाळ, तेल, तूप, साखर शोधा...",
-        bannerTag: "📝 सोपा पर्याय",
-        bannerTitle: "कागदावरची किराण्याची यादी WhatsApp वर पाठवा!",
-        bannerDesc: "वस्तू शोधण्याचा वेळ वाचवा. यादीचा फोटो काढा आणि थेट आमच्या WhatsApp वर पाठवा — फ्री होम डिलिव्हरी!",
-        bannerBtn: "यादी WhatsApp करा",
-        allItemsHeading: "सर्व होलसेल किराणा वस्तू",
-        itemsWord: "वस्तू",
-        wholesaleBadge: "होलसेल भाव",
-        addBtn: "+ Add",
-        emptyTitle: "अशी कोणतीही वस्तू सापडली नाही",
-        emptyDesc: "कृपया दुसरे नाव टाकून शोधा किंवा 'सर्व' कॅटेगरी निवडा.",
-        emptyBtn: "सर्व वस्तू पहा",
-        footerHours: "🕒 वेळ: दररोज सकाळी ८:०० ते रात्री १०:००",
-        footerBtn: "WhatsApp वर संपर्क",
-        demoNote: "टीप: ही डेमो वेबसाईट आहे. यातील भाव व WhatsApp नंबर नमुन्यासाठी (Dummy) वापरले आहेत.",
-        floatTotalLabel: "एकूण",
-        floatOrderBtn: "WhatsApp वर ऑर्डर करा",
-        modalTitle: "तुमची किराणा यादी (Cart)",
-        modalSubtitle: "🚚 फ्री होम डिलिव्हरी लागू",
-        emptyCartTitle: "तुमचे कार्ट सध्या रिकामे आहे",
-        emptyCartDesc: "कृपया किराणा वस्तू निवडा किंवा कागदावरची यादी WhatsApp वर पाठवा.",
-        deliveryFormTitle: "डिलिव्हरीसाठी माहिती (ऐच्छिक)",
-        namePlaceholder: "तुमचे नाव (उदा. राहुल पाटील)",
-        phonePlaceholder: "मोबाईल नंबर (उदा. 9876543210)",
-        addressPlaceholder: "फ्लॅट क्र., सोसायटीचे नाव, पत्ता (उदा. विवा सरोवर सोसायटी)",
-        modalTotalLabel: "एकूण रक्कम:",
-        modalOrderBtn: "WhatsApp वर ऑर्डर करा",
-        waListMsg: "नमस्कार माऊली फूड ट्रेडर्स, मी किराण्याची यादी फोटोमध्ये पाठवत आहे.",
-        waInquiryMsg: "नमस्कार माऊली फूड ट्रेडर्स, मला किराणा ऑर्डर / भावाबद्दल माहिती हवी आहे."
+        storeAddress: "शकून हाईट्स, विवा सरोवर सोसायटी समोर, जांभूळवाडी रोड",
+        deliveryBanner: "🚚 संपूर्ण किराणा यादीवर फ्री होम डिलिव्हरी (होलसेल भावात)!",
+        heroTitle: "कागदावर लिहिलेली किराण्याची यादी आहे का?",
+        heroSub: "थेट फोटो काढून WhatsApp वर पाठवा, आम्ही पॅक करून घरपोच देऊ.",
+        sendListBtn: "यादी WhatsApp करा",
+        searchPlaceholder: "वस्तू शोधा (उदा. तांदूळ, डाळ, तेल)...",
+        viewCart: "ऑर्डर पहा",
+        cartTitle: "तुमची कार्ट",
+        emptyCart: "तुमची कार्ट रिकामी आहे.",
+        totalLabel: "एकूण रक्कम",
+        namePlaceholder: "तुमचे नाव",
+        phonePlaceholder: "मोबाईल नंबर (ऐच्छिक)",
+        addrPlaceholder: "डिलिव्हरीचा पत्ता (फ्लॅट / सोसायटी)",
+        orderWaBtn: "WhatsApp वर ऑर्डर करा",
+        add: "अ‍ॅड करा",
+        items: "वस्तू",
+        waListMsg: "नमस्कार माऊली फूड ट्रेडर्स, मी किराण्याची यादी पाठवत आहे. कृपया घरपोच डिलिव्हरीसाठी तयार ठेवा.",
+        waOrderHeader: "नमस्कार माऊली फूड ट्रेडर्स, मला खालील किराणा ऑर्डर करायचा आहे:",
+        waTotal: "एकूण रक्कम",
+        waName: "नाव",
+        waPhone: "मोबाईल",
+        waAddress: "पत्ता",
+        categories: {
+          all: "सर्व",
+          grains: "धान्य",
+          pulses: "डाळी व कडधान्य",
+          oil: "तेल व तूप",
+          essentials: "इतर"
+        }
       }
     };
 
-    // Categories
-    const CATEGORIES = [
-      { id: "all", icon: "🛒", hi: "सभी", en: "All", mr: "सर्व" },
-      { id: "grains", icon: "🌾", hi: "अनाज", en: "Grains", mr: "धान्य" },
-      { id: "pulses", icon: "🥣", hi: "दालें व कठोर धान्य", en: "Pulses", mr: "डाळी व कडधान्य" },
-      { id: "oils", icon: "🛢️", hi: "तेल व घी", en: "Oil & Ghee", mr: "तेल व तूप" },
-      { id: "essentials", icon: "🧂", hi: "अन्य किराना", en: "Essentials", mr: "इतर किराणा" }
-    ];
-
-    // Products Catalog
-    const PRODUCTS = [
-      // Grains
+    const products = [
       {
-        id: "rice_indrayani",
-        category: "grains",
-        nameHi: "इंद्रायणी चावल",
-        subHi: "सुगंधित देसी चावल",
-        nameEn: "Indrayani Rice",
-        subEn: "Fragrant Local Rice",
-        nameMr: "इंद्रायणी तांदूळ",
-        subMr: "सुवासिक गावरान तांदूळ",
-        emoji: "🍚",
-        bg: "bg-amber-50",
-        units: [
-          { label: "500g", price: 36 },
-          { label: "1kg", price: 68 },
-          { label: "5kg", price: 330 }
-        ]
+        id: 1, category: "grains", icon: "🌾",
+        name: { hi: "इंद्रायणी चावल", en: "Indrayani Rice", mr: "इंद्रायणी तांदूळ" },
+        prices: { "1kg": 72, "5kg": 350, "10kg": 690 }
       },
       {
-        id: "rice_basmati",
-        category: "grains",
-        nameHi: "बासमती चावल",
-        subHi: "लंबा दाना बासमती",
-        nameEn: "Basmati Rice",
-        subEn: "Long Grain Classic",
-        nameMr: "बासमती तांदूळ",
-        subMr: "लांब दाणा बासमती",
-        emoji: "🍛",
-        bg: "bg-yellow-50",
-        units: [
-          { label: "500g", price: 58 },
-          { label: "1kg", price: 110 },
-          { label: "5kg", price: 530 }
-        ]
+        id: 2, category: "grains", icon: "🍚",
+        name: { hi: "बासमती चावल (टुकड़ा)", en: "Basmati Rice (Regular)", mr: "बासमती तांदूळ" },
+        prices: { "1kg": 98, "5kg": 480 }
       },
       {
-        id: "wheat_lokwan",
-        category: "grains",
-        nameHi: "लोकवन गेहूँ",
-        subHi: "साफ़ थोक गेहूँ",
-        nameEn: "Lokwan Wheat",
-        subEn: "Cleaned Wholesale Wheat",
-        nameMr: "लोकवन गहू",
-        subMr: "स्वच्छ केलेला गहू",
-        emoji: "🌾",
-        bg: "bg-orange-50",
-        units: [
-          { label: "500g", price: 20 },
-          { label: "1kg", price: 38 },
-          { label: "5kg", price: 185 }
-        ]
+        id: 3, category: "grains", icon: "🌾",
+        name: { hi: "सिहोर गेहूं", en: "Sihor Wheat", mr: "सिहोर गहू" },
+        prices: { "1kg": 38, "5kg": 185, "10kg": 360 }
       },
       {
-        id: "jowar_gavran",
-        category: "grains",
-        nameHi: "देसी ज्वार",
-        subHi: "ताज़ा गावरान ज्वार",
-        nameEn: "Gavran Jowar",
-        subEn: "Farm Fresh Sorghum",
-        nameMr: "गावरान ज्वारी",
-        subMr: "ताजी गावरान ज्वारी",
-        emoji: "🌿",
-        bg: "bg-lime-50",
-        units: [
-          { label: "500g", price: 30 },
-          { label: "1kg", price: 56 },
-          { label: "5kg", price: 270 }
-        ]
-      },
-
-      // Pulses & Dals
-      {
-        id: "dal_tur",
-        category: "pulses",
-        nameHi: "तूर दाल",
-        subHi: "बिना पॉलिश तूर दाल",
-        nameEn: "Tur Dal",
-        subEn: "Unpolished Pigeon Pea",
-        nameMr: "तूर डाळ",
-        subMr: "पॉलिश नसलेली तूर डाळ",
-        emoji: "🥣",
-        bg: "bg-yellow-50",
-        units: [
-          { label: "500g", price: 78 },
-          { label: "1kg", price: 150 },
-          { label: "5kg", price: 730 }
-        ]
+        id: 4, category: "grains", icon: "🌽",
+        name: { hi: "सोलापुरी ज्वार", en: "Solapuri Jowar", mr: "सोलापुरी ज्वारी" },
+        prices: { "1kg": 46, "5kg": 225 }
       },
       {
-        id: "dal_moog",
-        category: "pulses",
-        nameHi: "मूग दाल",
-        subHi: "पीली मूग दाल",
-        nameEn: "Moog Dal",
-        subEn: "Yellow Split Moong",
-        nameMr: "मूग डाळ",
-        subMr: "पिवळी मूग डाळ",
-        emoji: "🟡",
-        bg: "bg-amber-50",
-        units: [
-          { label: "500g", price: 62 },
-          { label: "1kg", price: 120 },
-          { label: "5kg", price: 585 }
-        ]
+        id: 5, category: "pulses", icon: "🥣",
+        name: { hi: "अरहर (तूर) दाल", en: "Toor Dal (Unpolished)", mr: "तूर डाळ" },
+        prices: { "500g": 75, "1kg": 145, "5kg": 710 }
       },
       {
-        id: "dal_chana",
-        category: "pulses",
-        nameHi: "चना दाल",
-        subHi: "प्रीमियम चना दाल",
-        nameEn: "Chana Dal",
-        subEn: "Premium Split Chickpea",
-        nameMr: "हरभरा डाळ",
-        subMr: "दर्जेदार हरभरा डाळ",
-        emoji: "🥘",
-        bg: "bg-orange-50",
-        units: [
-          { label: "500g", price: 48 },
-          { label: "1kg", price: 92 },
-          { label: "5kg", price: 450 }
-        ]
+        id: 6, category: "pulses", icon: "🥣",
+        name: { hi: "मूंग दाल", en: "Moong Dal", mr: "मूग डाळ" },
+        prices: { "500g": 62, "1kg": 120 }
       },
       {
-        id: "matki_moog",
-        category: "pulses",
-        nameHi: "देसी मटकी",
-        subHi: "साबुत मोठ बीन्स",
-        nameEn: "Gavran Matki",
-        subEn: "Whole Moth Beans",
-        nameMr: "गावरान मटकी",
-        subMr: "मोड येण्यासाठी उत्तम",
-        emoji: "🌱",
-        bg: "bg-emerald-50",
-        units: [
-          { label: "500g", price: 65 },
-          { label: "1kg", price: 125 },
-          { label: "5kg", price: 610 }
-        ]
-      },
-
-      // Oils & Ghee
-      {
-        id: "oil_groundnut",
-        category: "oils",
-        nameHi: "मूंगफली तेल",
-        subHi: "शुद्ध फ़िल्टर तेल",
-        nameEn: "Groundnut Oil",
-        subEn: "Pure Filtered Oil",
-        nameMr: "शेंगदाणा तेल",
-        subMr: "शुद्ध फिल्टर तेल",
-        emoji: "🥜",
-        bg: "bg-amber-50",
-        units: [
-          { label: "500g", price: 92 },
-          { label: "1kg", price: 175 },
-          { label: "5kg", price: 850 }
-        ]
+        id: 7, category: "pulses", icon: "🫘",
+        name: { hi: "चना दाल", en: "Chana Dal", mr: "हरभरा डाळ" },
+        prices: { "500g": 45, "1kg": 86 }
       },
       {
-        id: "oil_sunflower",
-        category: "oils",
-        nameHi: "सूरजमुखी तेल",
-        subHi: "लाइट रिफाइंड तेल",
-        nameEn: "Sunflower Oil",
-        subEn: "Light Refined Oil",
-        nameMr: "सूर्यफूल तेल",
-        subMr: "रिफाइंड सूर्यफूल तेल",
-        emoji: "🌻",
-        bg: "bg-yellow-50",
-        units: [
-          { label: "500g", price: 72 },
-          { label: "1kg", price: 138 },
-          { label: "5kg", price: 675 }
-        ]
+        id: 8, category: "pulses", icon: "🫘",
+        name: { hi: "मूंगफली दाना", en: "Groundnuts (Shengdana)", mr: "शेंगदाणे" },
+        prices: { "500g": 78, "1kg": 150 }
       },
       {
-        id: "ghee_cow",
-        category: "oils",
-        nameHi: "शुद्ध गाय घी",
-        subHi: "असली देसी घी",
-        nameEn: "Pure Cow Ghee",
-        subEn: "Aromatic Desi Ghee",
-        nameMr: "गाईचे शुद्ध तूप",
-        subMr: "अस्सल गावरान तूप",
-        emoji: "🧈",
-        bg: "bg-orange-50",
-        units: [
-          { label: "500g", price: 340 },
-          { label: "1kg", price: 660 },
-          { label: "5kg", price: 3200 }
-        ]
-      },
-
-      // Essentials
-      {
-        id: "sugar",
-        category: "essentials",
-        nameHi: "चीनी (M-30)",
-        subHi: "साफ़ दानेदार चीनी",
-        nameEn: "Sugar (M-30)",
-        subEn: "Clean Crystal Sugar",
-        nameMr: "साखर (M-30)",
-        subMr: "दाणेदार स्वच्छ साखर",
-        emoji: "🍬",
-        bg: "bg-stone-100",
-        units: [
-          { label: "500g", price: 22 },
-          { label: "1kg", price: 42 },
-          { label: "5kg", price: 205 }
-        ]
+        id: 9, category: "oil", icon: "🛢️",
+        name: { hi: "मूंगफली तेल", en: "Groundnut Oil", mr: "शेंगदाणा तेल" },
+        prices: { "1L": 175, "5L": 860 }
       },
       {
-        id: "pohe",
-        category: "essentials",
-        nameHi: "मोटा पोहा",
-        subHi: "कोल्हापुरी साफ़ पोहा",
-        nameEn: "Thick Poha",
-        subEn: "Kolhapuri Flattened Rice",
-        nameMr: "कोल्हापुरी जाड पोहे",
-        subMr: "स्वच्छ जाड पोहे",
-        emoji: "🥗",
-        bg: "bg-lime-50",
-        units: [
-          { label: "500g", price: 30 },
-          { label: "1kg", price: 58 },
-          { label: "5kg", price: 280 }
-        ]
+        id: 10, category: "oil", icon: "🌻",
+        name: { hi: "सूरजमुखी (सनफ्लावर) तेल", en: "Sunflower Oil", mr: "सूर्यफूल तेल" },
+        prices: { "1L": 128, "5L": 630 }
       },
       {
-        id: "rava",
-        category: "essentials",
-        nameHi: "रवा / सूजी",
-        subHi: "बारीक व मोटा रवा",
-        nameEn: "Rava / Semolina",
-        subEn: "Fine & Medium",
-        nameMr: "रवा (बारीक / जाड)",
-        subMr: "स्वच्छ सुजी रवा",
-        emoji: "🍚",
-        bg: "bg-stone-100",
-        units: [
-          { label: "500g", price: 28 },
-          { label: "1kg", price: 52 },
-          { label: "5kg", price: 250 }
-        ]
+        id: 11, category: "oil", icon: "🧈",
+        name: { hi: "शुद्ध देसी गाय का घी", en: "Pure Cow Ghee", mr: "शुद्ध गाईचे तूप" },
+        prices: { "500ml": 340, "1L": 670 }
       },
       {
-        id: "tea_powder",
-        category: "essentials",
-        nameHi: "चाय पत्ती",
-        subHi: "कड़क असम CTC चाय",
-        nameEn: "Tea Powder",
-        subEn: "Strong Assam CTC",
-        nameMr: "चहा पावडर",
-        subMr: "आसाम कडक चहा पावडर",
-        emoji: "☕",
-        bg: "bg-amber-50",
-        units: [
-          { label: "500g", price: 185 },
-          { label: "1kg", price: 360 },
-          { label: "5kg", price: 1750 }
-        ]
+        id: 12, category: "essentials", icon: "🧂",
+        name: { hi: "शक्कर (चीनी)", en: "Sugar (M-Grade)", mr: "साखर" },
+        prices: { "1kg": 42, "5kg": 205 }
       }
     ];
 
-    // State
-    let activeCategory = "all";
-    let searchQuery = "";
-    const selectedUnitIndex = {};
-    PRODUCTS.forEach(p => { selectedUnitIndex[p.id] = 1; }); // Default to 1kg
-    const cart = {};
+    // Init default weights
+    products.forEach(p => {
+      selectedWeights[p.id] = Object.keys(p.prices)[0];
+    });
 
-    // Apply Language to Static UI
-    function setLanguage(lang) {
+    function setLang(lang) {
       currentLang = lang;
-      const t = I18N[lang];
-      document.documentElement.lang = lang;
+      ['hi', 'en', 'mr'].forEach(l => {
+        const btn = document.getElementById(`btn-${l}`);
+        if (l === lang) {
+          btn.className = "px-2.5 py-1 rounded-full bg-white text-red-700 shadow transition";
+        } else {
+          btn.className = "px-2.5 py-1 rounded-full text-red-100 hover:text-white transition";
+        }
+      });
 
-      // Toggle button styles
-      const activeCls = "px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition bg-brand-green text-white shadow-sm";
-      const inactiveCls = "px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition text-stone-600 hover:bg-stone-200";
-      document.getElementById("langBtnHi").className = lang === "hi" ? activeCls : inactiveCls;
-      document.getElementById("langBtnEn").className = lang === "en" ? activeCls : inactiveCls;
-      document.getElementById("langBtnMr").className = lang === "mr" ? activeCls : inactiveCls;
-
-      document.getElementById("logoChar").textContent = t.logoChar;
-      document.getElementById("promoBannerText").textContent = t.promoBanner;
+      const t = i18n[lang];
       document.getElementById("storeName").textContent = t.storeName;
-      document.getElementById("deliveryBadge").textContent = t.deliveryBadge;
       document.getElementById("storeAddress").textContent = t.storeAddress;
+      document.getElementById("deliveryBanner").textContent = t.deliveryBanner;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroSub").textContent = t.heroSub;
+      document.getElementById("sendListBtn").textContent = t.sendListBtn;
       document.getElementById("searchInput").placeholder = t.searchPlaceholder;
-      document.getElementById("bannerTag").textContent = t.bannerTag;
-      document.getElementById("bannerTitle").textContent = t.bannerTitle;
-      document.getElementById("bannerDesc").textContent = t.bannerDesc;
-      document.getElementById("bannerBtnText").textContent = t.bannerBtn;
-      document.getElementById("emptyTitle").textContent = t.emptyTitle;
-      document.getElementById("emptyDesc").textContent = t.emptyDesc;
-      document.getElementById("emptyBtn").textContent = t.emptyBtn;
-      document.getElementById("footerName").textContent = t.storeName;
-      document.getElementById("footerAddress").textContent = t.storeAddress;
-      document.getElementById("footerHours").textContent = t.footerHours;
-      document.getElementById("footerBtnText").textContent = t.footerBtn;
-      document.getElementById("demoNote").textContent = t.demoNote;
-      document.getElementById("floatItemsLabel").textContent = t.itemsWord;
-      document.getElementById("floatTotalLabel").textContent = t.floatTotalLabel;
-      document.getElementById("floatOrderBtnText").textContent = t.floatOrderBtn;
-      document.getElementById("modalTitle").textContent = t.modalTitle;
-      document.getElementById("modalSubtitle").textContent = t.modalSubtitle;
-      document.getElementById("deliveryFormTitle").textContent = t.deliveryFormTitle;
+      document.getElementById("viewCartBtn").textContent = t.viewCart;
+      document.getElementById("cartTitle").textContent = t.cartTitle;
+      document.getElementById("totalLabel").textContent = t.totalLabel;
       document.getElementById("custName").placeholder = t.namePlaceholder;
       document.getElementById("custPhone").placeholder = t.phonePlaceholder;
-      document.getElementById("custAddress").placeholder = t.addressPlaceholder;
-      document.getElementById("modalTotalLabel").textContent = t.modalTotalLabel;
-      document.getElementById("modalOrderBtnText").textContent = t.modalOrderBtn;
+      document.getElementById("custAddress").placeholder = t.addrPlaceholder;
+      document.getElementById("orderWaBtn").textContent = t.orderWaBtn;
 
-      updateSectionHeading();
+      const listUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.waListMsg)}`;
+      document.getElementById("listWhatsappLink").href = listUrl;
+      document.getElementById("floatingWaBtn").href = listUrl;
+
       renderCategories();
       renderProducts();
-      renderCartModalItems();
-    }
-
-    function getLocalizedName(item) {
-      if (currentLang === "hi") return item.nameHi;
-      if (currentLang === "mr") return item.nameMr;
-      return item.nameEn;
-    }
-
-    function getLocalizedSub(item) {
-      if (currentLang === "hi") return item.subHi;
-      if (currentLang === "mr") return item.subMr;
-      return item.subEn;
-    }
-
-    function updateSectionHeading() {
-      const t = I18N[currentLang];
-      const cat = CATEGORIES.find(c => c.id === activeCategory);
-      document.getElementById("sectionTitle").textContent =
-        activeCategory === "all"
-          ? t.allItemsHeading
-          : `${cat.icon} ${cat[currentLang]}`;
+      updateCartUI();
     }
 
     function renderCategories() {
+      const t = i18n[currentLang];
       const container = document.getElementById("categoryTabs");
-      container.innerHTML = CATEGORIES.map(cat => {
-        const isActive = cat.id === activeCategory;
-        const label = cat[currentLang];
-        return `
-          <button
-            onclick="selectCategory('${cat.id}')"
-            class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition border ${
-              isActive
-                ? "bg-brand-green text-white border-brand-green shadow-sm"
-                : "bg-stone-100 text-stone-700 border-stone-200 hover:bg-stone-200"
-            }"
-          >
-            <span>${cat.icon}</span>
-            <span>${label}</span>
-          </button>
-        `;
+      container.innerHTML = Object.entries(t.categories).map(([key, label]) => {
+        const active = currentCategory === key;
+        return `<button onclick="selectCategory('${key}')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition ${active ? 'bg-red-700 text-white shadow' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'}">${label}</button>`;
       }).join("");
     }
 
-    function selectCategory(catId) {
-      activeCategory = catId;
-      updateSectionHeading();
+    function selectCategory(cat) {
+      currentCategory = cat;
       renderCategories();
       renderProducts();
     }
 
-    function resetFilters() {
-      activeCategory = "all";
-      searchQuery = "";
-      document.getElementById("searchInput").value = "";
-      updateSectionHeading();
-      renderCategories();
+    function changeWeight(productId, weight) {
+      selectedWeights[productId] = weight;
       renderProducts();
+    }
+
+    function addToCart(productId, weight) {
+      const key = `${productId}_${weight}`;
+      cart[key] = (cart[key] || 0) + 1;
+      updateCartUI();
+      renderProducts();
+    }
+
+    function updateQty(key, delta) {
+      if (!cart[key]) return;
+      cart[key] += delta;
+      if (cart[key] <= 0) delete cart[key];
+      updateCartUI();
+      renderProducts();
+      renderCartModal();
     }
 
     function renderProducts() {
-      const t = I18N[currentLang];
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const t = i18n[currentLang];
       const grid = document.getElementById("productGrid");
-      const emptyState = document.getElementById("emptyState");
-      const countLabel = document.getElementById("productCount");
 
-      const q = searchQuery.trim().toLowerCase();
-      const filtered = PRODUCTS.filter(p => {
-        const matchCat = activeCategory === "all" || p.category === activeCategory;
-        const matchQuery = !q ||
-          p.nameHi.toLowerCase().includes(q) ||
-          p.subHi.toLowerCase().includes(q) ||
-          p.nameEn.toLowerCase().includes(q) ||
-          p.subEn.toLowerCase().includes(q) ||
-          p.nameMr.toLowerCase().includes(q) ||
-          p.subMr.toLowerCase().includes(q);
-        return matchCat && matchQuery;
+      const filtered = products.filter(p => {
+        const matchCat = currentCategory === "all" || p.category === currentCategory;
+        const matchSearch = !query ||
+          p.name.hi.toLowerCase().includes(query) ||
+          p.name.en.toLowerCase().includes(query) ||
+          p.name.mr.toLowerCase().includes(query);
+        return matchCat && matchSearch;
       });
 
-      countLabel.textContent = `${filtered.length} ${t.itemsWord}`;
+      grid.innerHTML = filtered.map(p => {
+        const w = selectedWeights[p.id];
+        const price = p.prices[w];
+        const key = `${p.id}_${w}`;
+        const qty = cart[key] || 0;
 
-      if (filtered.length === 0) {
-        grid.innerHTML = "";
-        emptyState.classList.remove("hidden");
-        return;
-      }
+        const weightOptions = Object.keys(p.prices).map(wk =>
+          `<button onclick="changeWeight(${p.id}, '${wk}')" class="px-2 py-0.5 text-[11px] rounded border ${wk === w ? 'bg-red-50 border-red-600 text-red-700 font-bold' : 'bg-slate-50 border-slate-200 text-slate-600'}">${wk}</button>`
+        ).join("");
 
-      emptyState.classList.add("hidden");
-
-      grid.innerHTML = filtered.map(product => {
-        const uIdx = selectedUnitIndex[product.id] ?? 1;
-        const unit = product.units[uIdx];
-        const cartKey = `${product.id}__${unit.label}`;
-        const qty = cart[cartKey] ? cart[cartKey].qty : 0;
-
-        const name = getLocalizedName(product);
-        const sub = getLocalizedSub(product);
-
-        const unitPills = product.units.map((u, idx) => `
-          <button
-            onclick="changeUnit('${product.id}', ${idx})"
-            class="text-[11px] font-bold px-2 py-1 rounded-lg border transition ${
-              idx === uIdx
-                ? "bg-green-100 text-brand-darkGreen border-brand-green"
-                : "bg-white text-stone-600 border-stone-200 hover:bg-stone-50"
-            }"
-          >${u.label}</button>
-        `).join("");
+        const actionBtn = qty === 0
+          ? `<button onclick="addToCart(${p.id}, '${w}')" class="w-full py-2 bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold rounded-lg transition">${t.add}</button>`
+          : `<div class="flex items-center justify-between bg-green-600 text-white rounded-lg px-2 py-1.5 text-sm font-bold">
+               <button onclick="updateQty('${key}', -1)" class="w-6 h-6 flex items-center justify-center rounded hover:bg-green-700">−</button>
+               <span>${qty}</span>
+               <button onclick="updateQty('${key}', 1)" class="w-6 h-6 flex items-center justify-center rounded hover:bg-green-700">+</button>
+             </div>`;
 
         return `
-          <div class="bg-white rounded-2xl border border-stone-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
-            <!-- Visual Area -->
-            <div class="${product.bg} h-28 sm:h-32 flex items-center justify-center relative border-b border-stone-100">
-              <span class="text-5xl sm:text-6xl select-none drop-shadow-sm">${product.emoji}</span>
-              <span class="absolute top-2 left-2 text-[10px] font-bold bg-white/95 text-brand-orange px-2 py-0.5 rounded-full border border-orange-200">
-                ${t.wholesaleBadge}
-              </span>
+          <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200 flex flex-col justify-between gap-2.5 hover:shadow-md transition">
+            <div>
+              <div class="h-20 sm:h-24 rounded-xl bg-amber-50 flex items-center justify-center text-4xl mb-2.5">
+                ${p.icon}
+              </div>
+              <h3 class="font-bold text-sm sm:text-base text-slate-800 leading-snug">${p.name[currentLang]}</h3>
+              <div class="flex flex-wrap gap-1 mt-2">${weightOptions}</div>
             </div>
-
-            <!-- Info -->
-            <div class="p-3 flex flex-col flex-1">
-              <h3 class="font-bold text-sm sm:text-base text-stone-900 leading-snug">
-                ${name}
-              </h3>
-              <p class="text-[11px] text-stone-500 mt-0.5 mb-2">
-                ${sub}
-              </p>
-
-              <!-- Weight/Unit Selector -->
-              <div class="flex flex-wrap gap-1.5 mb-3">
-                ${unitPills}
+            <div class="pt-1">
+              <div class="flex items-baseline justify-between mb-2">
+                <span class="font-bold text-base sm:text-lg text-slate-900">₹${price}</span>
+                <span class="text-[11px] text-slate-500">${w}</span>
               </div>
-
-              <!-- Price + Add / Quantity Controls -->
-              <div class="mt-auto flex items-center justify-between gap-2 pt-2 border-t border-stone-100">
-                <div>
-                  <span class="text-base sm:text-lg font-extrabold text-stone-900">₹${unit.price}</span>
-                  <span class="text-[11px] text-stone-500 block leading-none">/ ${unit.label}</span>
-                </div>
-
-                ${
-                  qty === 0
-                    ? `<button
-                        onclick="updateCart('${product.id}', '${unit.label}', ${unit.price}, 1)"
-                        class="bg-green-50 hover:bg-brand-green text-brand-darkGreen hover:text-white border border-brand-green font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition active:scale-95"
-                      >
-                        ${t.addBtn}
-                      </button>`
-                    : `<div class="flex items-center bg-brand-green text-white rounded-xl overflow-hidden shadow-sm">
-                        <button
-                          onclick="updateCart('${product.id}', '${unit.label}', ${unit.price}, -1)"
-                          class="px-2.5 py-1.5 font-extrabold text-sm hover:bg-brand-darkGreen"
-                        >−</button>
-                        <span class="px-2 text-xs sm:text-sm font-bold">${qty}</span>
-                        <button
-                          onclick="updateCart('${product.id}', '${unit.label}', ${unit.price}, 1)"
-                          class="px-2.5 py-1.5 font-extrabold text-sm hover:bg-brand-darkGreen"
-                        >+</button>
-                      </div>`
-                }
-              </div>
+              ${actionBtn}
             </div>
           </div>
         `;
       }).join("");
-    }
-
-    function changeUnit(productId, idx) {
-      selectedUnitIndex[productId] = idx;
-      renderProducts();
-    }
-
-    function updateCart(productId, unitLabel, price, delta) {
-      const product = PRODUCTS.find(p => p.id === productId);
-      const key = `${productId}__${unitLabel}`;
-
-      if (!cart[key]) {
-        cart[key] = {
-          productId,
-          nameHi: product.nameHi,
-          nameEn: product.nameEn,
-          nameMr: product.nameMr,
-          unitLabel,
-          price,
-          qty: 0
-        };
-      }
-
-      cart[key].qty += delta;
-      if (cart[key].qty <= 0) {
-        delete cart[key];
-      }
-
-      updateCartUI();
-      renderProducts();
-      renderCartModalItems();
     }
 
     function getCartTotals() {
-      const items = Object.values(cart);
-      const totalItems = items.reduce((sum, item) => sum + item.qty, 0);
-      const totalAmount = items.reduce((sum, item) => sum + item.qty * item.price, 0);
-      return { items, totalItems, totalAmount };
+      let count = 0;
+      let total = 0;
+      const list = [];
+      for (const [key, qty] of Object.entries(cart)) {
+        const [id, weight] = key.split("_");
+        const p = products.find(x => x.id === Number(id));
+        if (!p) continue;
+        const unitPrice = p.prices[weight];
+        count += qty;
+        total += unitPrice * qty;
+        list.push({ key, product: p, weight, qty, unitPrice, lineTotal: unitPrice * qty });
+      }
+      return { count, total, list };
     }
 
     function updateCartUI() {
-      const { totalItems, totalAmount } = getCartTotals();
-      document.getElementById("headerCartBadge").textContent = totalItems;
-      document.getElementById("floatCartCount").textContent = totalItems;
-      document.getElementById("floatCartTotal").textContent = totalAmount;
-      document.getElementById("modalTotal").textContent = totalAmount;
-
-      const floatingBar = document.getElementById("floatingCartBar");
-      const floatingWaBtn = document.getElementById("floatingWaBtn");
-
-      if (totalItems > 0) {
-        floatingBar.classList.remove("hidden");
-        floatingWaBtn.classList.remove("bottom-20");
-        floatingWaBtn.classList.add("bottom-24");
+      const { count, total } = getCartTotals();
+      const bar = document.getElementById("floatingCartBar");
+      const t = i18n[currentLang];
+      if (count > 0) {
+        bar.classList.remove("hidden");
+        bar.classList.add("flex");
+        document.getElementById("cartSummaryCount").textContent = `${count} ${t.items}`;
+        document.getElementById("cartSummaryTotal").textContent = `₹${total}`;
       } else {
-        floatingBar.classList.add("hidden");
-        floatingWaBtn.classList.remove("bottom-24");
-        floatingWaBtn.classList.add("bottom-20");
+        bar.classList.add("hidden");
+        bar.classList.remove("flex");
       }
     }
 
-    function openCartModal() {
-      renderCartModalItems();
-      document.getElementById("cartModal").classList.remove("hidden");
-      document.body.classList.add("overflow-hidden");
+    function openCart() {
+      renderCartModal();
+      document.getElementById("cartOverlay").classList.remove("hidden");
     }
 
-    function closeCartModal() {
-      document.getElementById("cartModal").classList.add("hidden");
-      document.body.classList.remove("overflow-hidden");
+    function closeCart() {
+      document.getElementById("cartOverlay").classList.add("hidden");
     }
 
-    function renderCartModalItems() {
-      const t = I18N[currentLang];
+    function renderCartModal() {
+      const { total, list } = getCartTotals();
+      const t = i18n[currentLang];
       const container = document.getElementById("cartItemsContainer");
-      const detailsBox = document.getElementById("customerDetailsBox");
-      const footer = document.getElementById("cartModalFooter");
-      const { items } = getCartTotals();
+      document.getElementById("cartModalTotal").textContent = `₹${total}`;
 
-      if (items.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-8">
-            <div class="text-4xl mb-2">🛒</div>
-            <p class="font-bold text-stone-700">${t.emptyCartTitle}</p>
-            <p class="text-xs text-stone-500 mt-1">${t.emptyCartDesc}</p>
-          </div>
-        `;
-        detailsBox.classList.add("hidden");
-        footer.classList.add("hidden");
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-center text-slate-500 py-8 text-sm">${t.emptyCart}</p>`;
         return;
       }
 
-      detailsBox.classList.remove("hidden");
-      footer.classList.remove("hidden");
-
-      container.innerHTML = items.map(item => {
-        const displayName = getLocalizedName(item);
-        return `
-          <div class="flex items-center justify-between gap-3 bg-stone-50 border border-stone-200 rounded-xl p-3">
-            <div class="min-w-0">
-              <h4 class="font-bold text-sm text-stone-900 truncate">${displayName}</h4>
-              <p class="text-xs text-stone-500">${item.unitLabel} × ₹${item.price}</p>
-            </div>
-            <div class="flex items-center gap-3 shrink-0">
-              <div class="flex items-center bg-brand-green text-white rounded-lg overflow-hidden">
-                <button onclick="updateCart('${item.productId}', '${item.unitLabel}', ${item.price}, -1)" class="px-2.5 py-1 font-bold text-sm">−</button>
-                <span class="px-2 text-xs font-bold">${item.qty}</span>
-                <button onclick="updateCart('${item.productId}', '${item.unitLabel}', ${item.price}, 1)" class="px-2.5 py-1 font-bold text-sm">+</button>
-              </div>
-              <div class="font-extrabold text-sm text-stone-900 w-14 text-right">
-                ₹${item.qty * item.price}
-              </div>
-            </div>
+      container.innerHTML = list.map(item => `
+        <div class="flex items-center justify-between gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+          <div>
+            <p class="font-semibold text-sm">${item.product.name[currentLang]}</p>
+            <p class="text-xs text-slate-500">${item.weight} × ${item.qty} = ₹${item.lineTotal}</p>
           </div>
-        `;
-      }).join("");
+          <div class="flex items-center gap-2 bg-white border border-slate-300 rounded-lg px-2 py-1 text-sm font-bold">
+            <button onclick="updateQty('${item.key}', -1)" class="text-red-600 px-1">−</button>
+            <span>${item.qty}</span>
+            <button onclick="updateQty('${item.key}', 1)" class="text-green-600 px-1">+</button>
+          </div>
+        </div>
+      `).join("");
     }
 
-    function openWhatsApp(message) {
-      const encoded = encodeURIComponent(message);
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`, "_blank", "noopener,noreferrer");
-    }
-
-    function sendHandwrittenList() {
-      openWhatsApp(I18N[currentLang].waListMsg);
-    }
-
-    function sendGeneralInquiry() {
-      openWhatsApp(I18N[currentLang].waInquiryMsg);
-    }
-
-    function placeWhatsAppOrder() {
-      const { items, totalAmount } = getCartTotals();
-      if (items.length === 0) return;
+    function sendOrderToWhatsApp() {
+      const { total, list } = getCartTotals();
+      const t = i18n[currentLang];
+      if (list.length === 0) return;
 
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
-      const address = document.getElementById("custAddress").value.trim();
+      const addr = document.getElementById("custAddress").value.trim();
 
-      let msg = "";
-      if (currentLang === "hi") {
-        msg = "नमस्ते *मौली फूड ट्रेडर्स*, मुझे निम्नलिखित थोक किराना ऑर्डर करना है:\n\n";
-        items.forEach((item, index) => {
-          msg += `${index + 1}. ${item.nameHi} (${item.unitLabel}) × ${item.qty} = ₹${item.qty * item.price}\n`;
-        });
-        msg += `\n*कुल राशि: ₹${totalAmount}* (फ्री होम डिलीवरी)\n`;
-        if (name || phone || address) {
-          msg += "\n*डिलीवरी विवरण:*\n";
-          if (name) msg += `नाम: ${name}\n`;
-          if (phone) msg += `मोबाइल: ${phone}\n`;
-          if (address) msg += `पता: ${address}\n`;
-        }
-      } else if (currentLang === "en") {
-        msg = "Hello *Mauli Food Traders*, I would like to place the following wholesale grocery order:\n\n";
-        items.forEach((item, index) => {
-          msg += `${index + 1}. ${item.nameEn} (${item.unitLabel}) × ${item.qty} = ₹${item.qty * item.price}\n`;
-        });
-        msg += `\n*Total Amount: ₹${totalAmount}* (Free Home Delivery)\n`;
-        if (name || phone || address) {
-          msg += "\n*Delivery Details:*\n";
-          if (name) msg += `Name: ${name}\n`;
-          if (phone) msg += `Phone: ${phone}\n`;
-          if (address) msg += `Address: ${address}\n`;
-        }
-      } else {
-        msg = "नमस्कार *माऊली फूड ट्रेडर्स*, मला खालील किराणा ऑर्डर करायचा आहे:\n\n";
-        items.forEach((item, index) => {
-          msg += `${index + 1}. ${item.nameMr} (${item.unitLabel}) × ${item.qty} = ₹${item.qty * item.price}\n`;
-        });
-        msg += `\n*एकूण रक्कम: ₹${totalAmount}* (फ्री होम डिलिव्हरी)\n`;
-        if (name || phone || address) {
-          msg += "\n*डिलिव्हरी माहिती:*\n";
-          if (name) msg += `नाव: ${name}\n`;
-          if (phone) msg += `मोबाईल: ${phone}\n`;
-          if (address) msg += `पत्ता: ${address}\n`;
-        }
-      }
+      let msg = `${t.waOrderHeader}\n\n`;
+      list.forEach((item, idx) => {
+        msg += `${idx + 1}. ${item.product.name[currentLang]} (${item.weight}) × ${item.qty} = ₹${item.lineTotal}\n`;
+      });
+      msg += `\n*${t.waTotal}: ₹${total}*`;
+      if (name) msg += `\n${t.waName}: ${name}`;
+      if (phone) msg += `\n${t.waPhone}: ${phone}`;
+      if (addr) msg += `\n${t.waAddress}: ${addr}`;
 
-      openWhatsApp(msg);
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
     }
 
-    window.onload = function () {
-      setLanguage("hi");
-      updateCartUI();
-
-      document.getElementById("searchInput").addEventListener("input", (e) => {
-        searchQuery = e.target.value;
-        renderProducts();
-      });
-
-      document.getElementById("cartModal").addEventListener("click", (e) => {
-        if (e.target.id === "cartModal") {
-          closeCartModal();
-        }
-      });
-    };
+    setLang("hi");
   </script>
 </body>
 </html>
